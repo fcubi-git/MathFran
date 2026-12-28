@@ -87,19 +87,19 @@
     {
       "id": "q4v8",
       "type": "markdown",
-      "content": "## 5. AC transient in an RL circuit (`solveODE` and plot)\n\nSimulate switching on a series RL circuit at a voltage zero crossing ($\\psi=0$) with a 230 V RMS, 50 Hz supply.\n\nCompare the first peak with the dashed steady-state curve. Try changing `R_rl` from 1.5 to 5 Ω. A smaller time constant $L/R$ makes the offset decay faster.",
+      "content": "## 5. AC transient in an RL circuit (`solveODE` and plot)\n\nSet `frec` (Hz, greater than zero) and `V_ini` (V) to choose when to connect the RL circuit to the 230 V RMS supply. Use −325 to +325 V on the rising half-cycle. The current starts at zero.\n\nCompare five cycles with `V_ini = 0` and `V_ini = 325`. Which starting voltage brings the current closer to the dashed steady-state curve right from the start?",
       "collapsed": false
     },
     {
       "id": "r6n5",
       "type": "math",
-      "content": "Vm = 230 * sqrt(2);   // Peak voltage (V)\nR_rl = 1.5;           // Resistance (Ω)\nL_rl = 0.05;          // Inductance (H)\nw_rl = 2 * pi * 50;   // Angular frequency (rad/s)\n\ndIdt(t, y) = [(Vm * sin(w_rl * t) - R_rl * y[1]) / L_rl];   // RL differential equation\nsim = solveODE(dIdt, [0, 0.1], [0], {tol: 1e-6});           // Simulate five cycles\n\nphi_rl = atan2(w_rl * L_rl, R_rl);               // Phase lag (rad)\nIp_rl = Vm / hypot(R_rl, w_rl * L_rl);           // Steady-state peak (A)\niPerm(t) = Ip_rl * sin(w_rl * t - phi_rl);       // Steady-state current\nImax_rl = max(sim.y);                            // Simulated peak (A)\n\nmf.plot({\n  data: [\n    {\n      x:    sim.t,\n      y:    flatten(sim.y),\n      mode: \"lines\",\n      name: \"Switch-on\"\n    },\n    {\n      x:    sim.t,\n      y:    map(sim.t, iPerm),\n      mode: \"lines\",\n      name: \"Steady state\",\n      line: {dash: \"dash\"}\n    }\n  ],\n  layout: {\n    legend: {orientation: \"h\", y: -0.25},\n    title: {text: \"RL switch-on current\"},\n    xaxis: {title: {text: \"Time (s)\"}},\n    yaxis: {title: {text: \"Current (A)\"}}\n  }\n})",
+      "content": "frec = 50;      // Frequency (Hz)\nV_ini = 150;    // Instantaneous switch-on voltage (V)\n\nVm = 230 * sqrt(2);          // Peak voltage (V)\nR_rl = 1.5;                  // Resistance (Ω)\nL_rl = 0.05;                 // Inductance (H)\nw_rl = 2 * pi * frec;        // Angular frequency (rad/s)\npsi_rl = asin(V_ini / Vm);   // Switch-on phase (rad)\n\nvRL(t) = Vm * sin(w_rl * t + psi_rl);                     // Supply voltage (V)\ndIdt(t, y) = [(vRL(t) - R_rl * y[1]) / L_rl];             // RL differential equation\nsim = solveODE(dIdt, [0, 5 / frec], [0], {tol: 1e-6});    // Simulate five cycles\n\nphi_rl = atan2(w_rl * L_rl, R_rl);                       // Phase lag (rad)\nIp_rl = Vm / hypot(R_rl, w_rl * L_rl);                   // Steady-state peak (A)\niPerm(t) = Ip_rl * sin(w_rl * t + psi_rl - phi_rl);      // Steady-state current\nImax_rl = max(max(sim.y), -min(sim.y));                  // Simulated peak (A)\n\n\nmf.plot({\n  data: [\n    {\n      x:    sim.t,\n      y:    flatten(sim.y),\n      mode: \"lines\",\n      name: \"Switch-on\"\n    },\n    {\n      x:    sim.t,\n      y:    map(sim.t, iPerm),\n      mode: \"lines\",\n      name: \"Steady state\",\n      line: {dash: \"dash\"}\n    }\n  ],\n  layout: {\n    legend: {orientation: \"h\", y: -0.25},\n    title: {text: \"RL switch-on current\"},\n    xaxis: {title: {text: \"Time (s)\"}},\n    yaxis: {title: {text: \"Current (A)\"}}\n  }\n})",
       "collapsed": false
     },
     {
       "type": "markdown",
       "id": "rk82",
-      "content": "**Peak after switching** {{round(Imax_rl, 2)}} A · **Steady-state peak** {{round(Ip_rl, 2)}} A · **Time constant** {{round(1000*L_rl/R_rl, 1)}} ms"
+      "content": "**Switch-on** {{V_ini}} V · {{frec}} Hz · {{round(psi_rl * 180 / pi, 1)}}°\n\n**Absolute peak** {{round(Imax_rl, 2)}} A · **Steady-state peak** {{round(Ip_rl, 2)}} A · **Time constant** {{round(1000*L_rl/R_rl, 1)}} ms"
     }
   ],
   "print": {

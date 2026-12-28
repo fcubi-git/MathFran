@@ -87,19 +87,19 @@
     {
       "id": "q4v8",
       "type": "markdown",
-      "content": "## 5. Transitorio RL en alterna (`solveODE` y gráfica)\n\nSimulamos el cierre en el cruce por cero de tensión ($\\psi = 0$) de un circuito RL serie alimentado a 230 V eficaces y 50 Hz.\n\nCompara el primer pico con la curva discontinua de régimen permanente. Prueba a cambiar `R_rl` de 1.5 a 5 Ω. Al disminuir la constante de tiempo $L/R$, la componente transitoria decae más deprisa.",
+      "content": "## 5. Transitorio RL en alterna (`solveODE` y gráfica)\n\nCambia `frec` (Hz, mayor que cero) y `V_ini` (V) para elegir cuándo conectas el circuito RL a la red de 230 V eficaces. La tensión puede ir de −325 a +325 V. Tomamos la onda ascendente y la corriente parte de cero.\n\nCompara los cinco ciclos con `V_ini = 0` y `V_ini = 325`. ¿En qué caso se acerca más la corriente a la curva discontinua desde el principio?",
       "collapsed": false
     },
     {
       "id": "r6n5",
       "type": "math",
-      "content": "Vm = 230 * sqrt(2);   // Tensión de pico (V)\nR_rl = 1.5;           // Resistencia (Ω)\nL_rl = 0.05;          // Inductancia (H)\nw_rl = 2 * pi * 50;   // Pulsación (rad/s)\n\ndIdt(t, y) = [(Vm * sin(w_rl * t) - R_rl * y[1]) / L_rl];   // EDO del circuito RL\nsim = solveODE(dIdt, [0, 0.1], [0], {tol: 1e-6});           // Simulación de 5 ciclos\n\nphi_rl = atan2(w_rl * L_rl, R_rl);               // Desfase (rad)\nIp_rl = Vm / hypot(R_rl, w_rl * L_rl);           // Pico en régimen permanente (A)\niPerm(t) = Ip_rl * sin(w_rl * t - phi_rl);       // Corriente sin transitorio\nImax_rl = max(sim.y);                            // Pico simulado (A)\n\nmf.plot({\n  data: [\n    {\n      x:    sim.t,\n      y:    flatten(sim.y),\n      mode: \"lines\",\n      name: \"Al conectar\"\n    },\n    {\n      x:    sim.t,\n      y:    map(sim.t, iPerm),\n      mode: \"lines\",\n      name: \"Régimen permanente\",\n      line: {dash: \"dash\"}\n    }\n  ],\n  layout: {\n    legend: {orientation: \"h\", y: -0.25},\n    title: {text: \"Corriente al conectar el circuito RL\"},\n    xaxis: {title: {text: \"Tiempo (s)\"}},\n    yaxis: {title: {text: \"Corriente (A)\"}}\n  }\n})",
+      "content": "frec = 50;      // Frecuencia (Hz)\nV_ini = 150;    // Tensión instantánea al cerrar (V)\n\nVm = 230 * sqrt(2);          // Tensión de pico (V)\nR_rl = 1.5;                  // Resistencia (Ω)\nL_rl = 0.05;                 // Inductancia (H)\nw_rl = 2 * pi * frec;        // Pulsación (rad/s)\npsi_rl = asin(V_ini / Vm);   // Fase de cierre (rad)\n\nvRL(t) = Vm * sin(w_rl * t + psi_rl);                     // Tensión de red (V)\ndIdt(t, y) = [(vRL(t) - R_rl * y[1]) / L_rl];             // EDO del circuito RL\nsim = solveODE(dIdt, [0, 5 / frec], [0], {tol: 1e-6});    // Simulación de 5 ciclos\n\nphi_rl = atan2(w_rl * L_rl, R_rl);                       // Desfase (rad)\nIp_rl = Vm / hypot(R_rl, w_rl * L_rl);                   // Pico en régimen permanente (A)\niPerm(t) = Ip_rl * sin(w_rl * t + psi_rl - phi_rl);      // Corriente sin transitorio\nImax_rl = max(max(sim.y), -min(sim.y));                  // Pico simulado (A)\n\n\nmf.plot({\n  data: [\n    {\n      x:    sim.t,\n      y:    flatten(sim.y),\n      mode: \"lines\",\n      name: \"Al conectar\"\n    },\n    {\n      x:    sim.t,\n      y:    map(sim.t, iPerm),\n      mode: \"lines\",\n      name: \"Régimen permanente\",\n      line: {dash: \"dash\"}\n    }\n  ],\n  layout: {\n    legend: {orientation: \"h\", y: -0.25},\n    title: {text: \"Corriente al conectar el circuito RL\"},\n    xaxis: {title: {text: \"Tiempo (s)\"}},\n    yaxis: {title: {text: \"Corriente (A)\"}}\n  }\n})",
       "collapsed": false
     },
     {
       "type": "markdown",
       "id": "rk82",
-      "content": "**Pico al conectar** {{round(Imax_rl, 2)}} A · **Pico en régimen permanente** {{round(Ip_rl, 2)}} A · **Constante de tiempo** {{round(1000*L_rl/R_rl, 1)}} ms"
+      "content": "**Cierre** {{V_ini}} V · {{frec}} Hz · {{round(psi_rl * 180 / pi, 1)}}°\n\n**Pico absoluto** {{round(Imax_rl, 2)}} A · **Pico en régimen permanente** {{round(Ip_rl, 2)}} A · **Constante de tiempo** {{round(1000*L_rl/R_rl, 1)}} ms"
     }
   ],
   "print": {
