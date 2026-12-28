@@ -1,0 +1,168 @@
+{
+  "v": 1,
+  "retiredIds": [
+    "u4qx",
+    "m8k2",
+    "p3r7",
+    "c7v4",
+    "r6n5",
+    "q4v8",
+    "p9x2",
+    "n7c4",
+    "m5z3",
+    "k2y7",
+    "h4k9",
+    "brn7",
+    "g8q5",
+    "f6m3",
+    "e2h6",
+    "d5b8",
+    "t9w2"
+  ],
+  "cells": [
+    {
+      "id": "fzz2",
+      "type": "markdown",
+      "content": "# Bienvenido a MathFran\n\nMathFran sirve para hacer cálculos, dibujar gráficas y explicar los resultados en el mismo documento. Utiliza profusamente [math.js](https://mathjs.org/). Pretende combinar la sencillez de [Math Notepad](https://mathnotepad.com/), donde los resultados cambian al escribir, con los bloques de código y texto de [Jupyter Notebook](https://jupyter.org/).\n\nCambia un número y observa cómo se actualiza el cuaderno. Pulsa sobre este texto para editarlo. **Shift + Enter** avanza al siguiente bloque.",
+      "collapsed": false,
+      "exclude": true
+    },
+    {
+      "id": "z362",
+      "type": "math",
+      "content": "2 * (3 + 4)                      // Primero el paréntesis\nancho = 2.5; alto = 3.5;         // El punto y coma oculta el resultado\nperímetro = 2 * (ancho + alto)   // Perímetro del rectángulo",
+      "collapsed": false
+    },
+    {
+      "id": "6s2t",
+      "type": "markdown",
+      "content": "### Uso de variables en bloques de texto.\nEl área vale **{{ancho * alto}} m²**. Cambia el alto a `4` y comprueba que el resultado pasa a **10 m²**. Usa `{{ }}` para insertar un cálculo en el texto y **ref** para citar un bloque.\n\nObserva que el primer bloque es el {{ref(\"fzz2\")}} y que los cálculos aquí indicados están en {{ref(\"z362\")}}\n",
+      "collapsed": false
+    },
+    {
+      "id": "gj5s",
+      "type": "markdown",
+      "content": "## Valor anterior\nEl símbolo ``_`` recupera el último resultado calculado. Equivalente a la tecla *ans* en calculadoras científicas.",
+      "collapsed": false
+    },
+    {
+      "id": "u5ep",
+      "type": "math",
+      "content": "R1 = 2.5; R2 = 3;   // Resistencias (Ω)\n1/R1 + 1/R2         // Conductancia total (S)\nRp = 1/_            // El inverso del último resultado (Ω)",
+      "collapsed": false
+    },
+    {
+      "id": "d3df",
+      "type": "markdown",
+      "content": "La resistencia en paralelo de {{R1}} y {{R2}} es **{{round(_, 4)}} Ω**.",
+      "collapsed": false
+    },
+    {
+      "id": "h9j9",
+      "type": "pagebreak",
+      "content": ""
+    },
+    {
+      "id": "guq4",
+      "type": "markdown",
+      "content": "### Texto colapsado\n\nEste texto está oculto porque no necesito verlo ahora mismo.",
+      "collapsed": true
+    },
+    {
+      "id": "6thx",
+      "type": "markdown",
+      "content": "## Funciones y gráficas\nSelecciona una expresión y pulsa **√x** para calcular su raíz. En **ƒx Funciones** busca por nombre o categoría e inserta un ejemplo de math.js o MathFran. Un `;` al final de la línea oculta el resultado.",
+      "collapsed": false
+    },
+    {
+      "id": "kwvs",
+      "type": "math",
+      "content": "hip(a, b) = sqrt(a^2 + b^2);   // Define la hipotenusa\nhip(3, 4)                      // Comprueba que vale 5\n\nf(x) = 2 * sin(x);   // Seno de amplitud 2\nmf.plot(f)           // Dibuja la función",
+      "collapsed": false
+    },
+    {
+      "id": "k22f",
+      "type": "math",
+      "content": "sis = [1, 2, 3; 4, 5, 6]   // Inserta una matriz con ▦\nB = sis[:, 3]              // Extrae la tercera columna\nA = sis[:, 1:end-1]        // Conserva las dos primeras\nx = inv(A) * B             // Resuelve A · x = B",
+      "collapsed": false
+    },
+    {
+      "id": "9kr5",
+      "type": "js",
+      "content": "function factorial_recurs(n) {   // Factorial recursivo\n  if (!Number.isInteger(n) || n < 0) {\n    throw new RangeError('El argumento debe ser un entero no negativo.');\n  }\n  if (n <= 1) {\n    return 1;\n  }\n  return n * factorial_recurs(n - 1);\n}\n\nfunction fib(n) {                // Sucesión de Fibonacci\n  if (!Number.isInteger(n) || n < 0) {\n    throw new RangeError('n debe ser un entero no negativo.');\n  }\n  if (n === 0) return [];\n  if (n === 1) return [0];\n\n  const seq = [0, 1];\n  for (let i = 2; i < n; i++) {\n    seq.push(seq[i - 1] + seq[i - 2]);\n  }\n  return seq;\n}\n\n\nreturn { factorial_recurs, fib };   // Exporta ambas funciones",
+      "collapsed": false,
+      "exclude": false
+    },
+    {
+      "id": "v5dr",
+      "type": "math",
+      "content": "factorial(5.1)        // Función de math.js\nfactorial_recurs(5)   // Función definida en J1\n5!                    // Factorial de 5\nfib(7)                // Siete términos de Fibonacci",
+      "collapsed": false,
+      "exclude": false
+    },
+    {
+      "id": "pvrx",
+      "type": "markdown",
+      "content": "## Guía rápida\n**Edición.** \n- Inserta cálculo, texto o JavaScript entre bloques. Ejemplo: 2+3= {{2+3}} \n- Pulsa el borde inferior para seguir escribiendo en una nueva línea. \n- Arrastra la barra izquierda para mover el bloque. Usa Ctrl+D para duplicarlo. El triángulo lo pliega sin detener los cálculos. \n- Pulsa la referencia para seleccionarla y usa Ctrl+C para copiarla.\n- Abre el Inspector con la lupa y pulsa el lápiz para renombrar variables. Usa **Ir a** en el pie para buscar un bloque. \n\n\n**Fórmulas y gráficas**\n- Pulsa **LaTeX** al editar texto. Por ejemplo, $H=\\sqrt{a^2+b^2}$. \n- Para dibujar una curva, pulsa **Insertar gráfica** en un cálculo.\n\n**JavaScript.** \n- Expande el bloque J1 para ver cómo se exporta una función. Incluye las funciones públicas en el objeto que devuelve return.\n- Usa **Ctrl + Enter** para aplicar. \n- Revisa el código antes de confiar en él o pegarlo. El Worker permite detener cálculos, aunque conserva acceso a la red. Pulsa la versión en el pie para revocar permisos.\n\n**Guardar.** \n- El inicio guarda en este navegador. \n- Al recargar un enlace se restaura el original. \n- Al guardar tu documento se descarga un archivo JSON. \n\n",
+      "collapsed": false
+    },
+    {
+      "id": "vt23",
+      "type": "markdown",
+      "content": "## Operaciones tabulares · Caída de tensión en tres líneas\nCalcula la caída de tensión de tres circuitos monofásicos con cargas resistivas usando una sola fórmula. Potencias en W, longitudes de ida en m, sección en mm² y tensión en V. Usamos una conductividad de 56 m/(Ω·mm²).\n\n$$\\Delta U (\\%)=\\frac{200 L P}{\\gamma S U^2}$$"
+    },
+    {
+      "id": "cd47",
+      "type": "math",
+      "content": "P = [2000, 4200, 5750];   // Potencia por circuito en W\nL = [25, 12, 35];         // Longitud de ida en m\ngamma = 56;               // Conductividad en m/(Ω·mm²)\nS = 2.5;                  // Sección en mm². Prueba con 6\nU = 230;                  // Tensión fase-neutro en V\n\nd = (200 * L .* P)/(gamma*S*U^2)   // Ida y vuelta en %"
+    },
+    {
+      "id": "mp68",
+      "type": "markdown",
+      "content": "`.*` multiplica cada longitud por su potencia. `map` comprueba cada caída antes de redondear los valores para la tabla."
+    },
+    {
+      "id": "tb72",
+      "type": "math",
+      "content": "check(v) = v < 3 ? \"Cumple\" : \"No cumple\";   // Sin redondear\n\ncircuitos = {                      // Una clave por columna\n  \"Circuito\":      1:size(P)[1],   // Índices desde 1\n  \"P (W)\":         P,              // Datos de entrada\n  \"L (m)\":         L,\n  \"Caída (%)\":     round(d, 2),    // Solo para mostrar\n  \"Menor del 3 %\": map(d, check)   // Comprueba cada caída\n};                                 // Oculta el diccionario"
+    },
+    {
+      "id": "rs39",
+      "type": "markdown",
+      "content": "### Resultados\n\n{{mf.table(circuitos)}}\n\nPulsa en este texto para ver la única expresión que genera la tabla, `{{mf.table(circuitos)}}`. Para añadir una columna, escribe otra pareja de encabezado y vector dentro de las llaves de `circuitos`. Separa las parejas con comas.\n\nPrueba con `S = 6`. Después añade un valor al final de `P` y otro al final de `L`. La tabla crece una fila sin editar el Markdown."
+    },
+    {
+      "id": "rx7p",
+      "type": "markdown",
+      "content": "$$\\Delta U\\,(\\%)=\\frac{200\\,L\\,P}{U^2}\\left(R+X\\,\\tan\\varphi\\right)$$"
+    },
+    {
+      "id": "mx72",
+      "type": "math",
+      "content": "A = [2, 1; 1, 1];   // Coeficientes de las dos ecuaciones\nB = [7; 5];         // Términos independientes en columna\nAi = inv(A)         // Inversa de A\nx = Ai * B          // Solución del sistema\nA * x               // Debe coincidir con B"
+    },
+    {
+      "id": "mx73",
+      "type": "markdown",
+      "content": "## Resolución de un sistema lineal\n\nEn el cálculo {{ref(\"mx72\")}}, cada fila de $A$ contiene los coeficientes de una ecuación. Buscamos el vector $x$ que satisface\n\n$$ A x = B \\qquad {{mf.latex(A)}} \\, x = {{mf.latex(B)}} $$\n\nComo $\\det(A)={{det(A)}}$ es distinto de cero, existe la inversa de $A$.\n\n$$ A^{-1} = {{mf.latex(Ai)}} $$\n\nMultiplicamos ambos lados por la izquierda por $A^{-1}$. Como $A^{-1}A=I$, obtenemos\n\n$$ x = A^{-1} B = {{mf.latex(Ai)}} \\, {{mf.latex(B)}} = {{mf.latex(x)}} $$\n\n**Comprobación.** Sustituimos la solución en el sistema original.\n\n$$ A x = {{mf.latex(A)}} \\, {{mf.latex(x)}} = {{mf.latex(A*x)}} = B $$\n\nPrueba a cambiar el primer valor de `B` de 7 a 8. Observa qué matrices cambian y cuál conserva su valor."
+    },
+    {
+      "id": "fp42",
+      "type": "markdown",
+      "content": "## Compensación del factor de potencia de un motor\n\n¿Qué capacidad debe tener un condensador en paralelo con un motor monofásico para mejorar su factor de potencia de 0,75 a 0,95? Suponemos una potencia activa eléctrica de 2,5 kW y una alimentación sinusoidal de 230 V y 50 Hz.\n\nPrimero calculamos la potencia reactiva que debe aportar el condensador. Después despejamos la capacidad.\n\n$$Q_C=P(\\tan\\varphi_1-\\tan\\varphi_2)\\qquad C=\\frac{Q_C}{2\\pi f U^2}$$"
+    },
+    {
+      "id": "cp63",
+      "type": "math",
+      "content": "Pmotor = 2500;   // Potencia activa absorbida en W\nUred = 230;      // Tensión eficaz en V\nfreq = 50;       // Frecuencia en Hz\nfp1 = 0.75;      // Factor de potencia inicial\nfp2 = 0.95;      // Factor de potencia deseado\n\nQc = Pmotor * (tan(acos(fp1)) - tan(acos(fp2)))   // Potencia reactiva (var)\nC = Qc / (2*pi*freq*Ured^2)                       // Capacidad en F\n\nmf.format(C, {exp:-6, dec:3})   // Tres decimales\nmf.format(C, {exp:-6, sig:3})   // Tres cifras significativas"
+    },
+    {
+      "id": "uf27",
+      "type": "markdown",
+      "content": "### Una capacidad, dos formas de presentarla\n\nEl condensador debe aportar aproximadamente **{{mf.format(Qc,{dec:2})}} var**. Fijamos el exponente en $-6$ para expresar su capacidad en microfaradios.\n\n$$ C \\approx {{mf.latex(C,{exp:-6,dec:3})}}\\,\\mathrm{F} = \\boxed{ {{mf.latex(C,{exp:-6,dec:3,showExp:false})}}\\,\\mu\\mathrm{F} } $$\n\nCon tres decimales obtenemos **{{mf.format(C,{exp:-6,dec:3,showExp:false})}} µF**. Con tres cifras significativas obtenemos **{{mf.format(C,{exp:-6,sig:3,showExp:false})}} µF**.\n\nPrueba a cambiar la frecuencia a 60 Hz. El formato solo afecta a la presentación. El cálculo conserva el valor original de C."
+    }
+  ],
+  "print": {
+    "landscape": false
+  }
+}

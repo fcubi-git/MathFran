@@ -1,0 +1,108 @@
+{
+  "v": 1,
+  "cells": [
+    {
+      "id": "m8k2",
+      "type": "markdown",
+      "content": "# Ejemplos avanzados · Electrotecnia\n\nModifica los datos de los cinco ejercicios y observa cómo cambian las tablas, las gráficas y los resultados. Las funciones `mf` están disponibles también en un cuaderno vacío.",
+      "collapsed": false
+    },
+    {
+      "id": "p3r7",
+      "type": "markdown",
+      "content": "## 1. Línea eléctrica trifásica 400 V de cobre (`mf.cumsumDown`)\n\nLínea trifásica de cobre ($U = 400\\text{ V}$, $\\gamma = 56\\text{ m}/(\\Omega\\cdot\\text{mm}^2)$, $S = 25\\text{ mm}^2$, carga resistiva $\\cos\\varphi = 1$) con potencias repartidas en cada nudo $P = [15, 15, 35, 5]\\text{ kW}$ e interdistancias $L = [20, 10, 30, 40]\\text{ m}$.\n\n`mf.cumsum` suma las potencias desde el origen. Con `mf.cumsumDown` obtenemos la **corriente acumulada** que circula por cada tramo desde la cabecera hasta el final.",
+      "collapsed": false
+    },
+    {
+      "id": "c7v4",
+      "type": "math",
+      "content": "U_tri = 400;                  // Tensión de línea (V)\nγ_Cu = 56;                    // Conductividad del cobre a 20 °C (m/(Ω·mm²))\nS_cu = 25;                    // Sección del conductor (mm²)\nP_kw = [15, 15, 35, 5];       // Potencia en cada nudo (kW)\nL_tramo = [20, 10, 30, 40];   // Longitud de cada tramo (m)\n\nI_nudo = (P_kw * 1000) / (sqrt(3) * U_tri);                 // Corriente por nudo (A)\nP_acum = mf.cumsum(P_kw);                                   // Suma hasta el nudo (kW)\nI_acum = mf.cumsumDown(I_nudo);                             // Corriente por tramo (A)\ndV_tramo = (sqrt(3) * L_tramo .* I_acum) / (γ_Cu * S_cu);   // Caída por tramo (V)\n\ndV_total = sum(dV_tramo)   // Caída total (V)\n\ntablaTrifasica = {                              // Una clave por columna\n  \"Tramo\":                   1:size(P_kw)[1],   // Índices desde 1\n  \"Potencia nudo (kW)\":      P_kw,\n  \"Suma (kW)\":               P_acum,\n  \"Corriente nudo (A)\":      round(I_nudo, 2),\n  \"Caída tensión tramo (V)\": round(dV_tramo, 3),\n  \"Corriente tramo (A)\":     round(I_acum, 2)\n};                                              // Oculta el diccionario",
+      "collapsed": false
+    },
+    {
+      "id": "t9w2",
+      "type": "markdown",
+      "content": "{{mf.table(tablaTrifasica)}}\n\nLa caída de tensión total en el extremo de la línea es **{{mf.format(dV_total, {dec: 3})}} V** ({{mf.format(100 * dV_total / U_tri, {dec: 2})}} %).",
+      "collapsed": false
+    },
+    {
+      "id": "d5b8",
+      "type": "markdown",
+      "content": "## 2. Valor eficaz de onda rectificada (`mf.integral`)\n\nCalculamos el valor eficaz $I_{\\text{RMS}}$ de una senoidal rectificada de media onda ($I_p = 10$ A, $f = 50$ Hz, $T = 0.02$ s) integrando $a\\prime(t)=i(t)^2$ con $a(0)=0$.\n\n$$I_{\\text{RMS}} = \\sqrt{\\frac{1}{T} \\int_{0}^{T} i(t)^2\\,dt}$$",
+      "collapsed": false
+    },
+    {
+      "id": "e2h6",
+      "type": "math",
+      "content": "Ip = 10;          // Corriente de pico (A)\nT = 0.02;         // Periodo (s)\nw = 2 * pi / T;   // Pulsación (rad/s)\n\ni2(t) = (Ip * sin(w * t) > 0) ? (Ip * sin(w * t))^2 : 0;   // i(t)^2\n\narea = mf.integral(i2, 0, T, 1e-9)   // Integral en un periodo\nIrms = sqrt(area / T)                // Valor eficaz (A)",
+      "collapsed": false
+    },
+    {
+      "id": "f6m3",
+      "type": "markdown",
+      "content": "El valor eficaz obtenido es **{{mf.format(Irms, {dec: 4})}} A** (exacto teórico: $5\\text{ A}$).",
+      "collapsed": false
+    },
+    {
+      "id": "g8q5",
+      "type": "markdown",
+      "content": "## 3. Punto de trabajo de un diodo (`mf.brent`)\n\nPara un diodo en serie con una resistencia $R$ y una fuente $V_s$, resolvemos la ecuación de Shockley con `mf.brent` en el intervalo $[0,V_s/R]$:\n\n$$V_s - I\\cdot R - n V_T \\ln\\left(\\frac{I}{I_s} + 1\\right) = 0$$",
+      "collapsed": false
+    },
+    {
+      "id": "h4k9",
+      "type": "math",
+      "content": "Vs_d = 5;      // Tensión de fuente (V)\nR_d = 100;     // Resistencia serie (Ω)\nIs = 1e-12;    // Corriente de saturación inversa (A)\nnVt = 0.052;   // n * Vt a temperatura ambiente (V)\n\nmallaDiodo(I) = Vs_d - I * R_d - nVt * log(I / Is + 1);   // Ecuación de malla\n\nId = mf.brent(mallaDiodo, 0, Vs_d/R_d)   // Corriente en el diodo (A)\nVd = Vs_d - Id * R_d                     // Tensión en el diodo (V)",
+      "collapsed": false
+    },
+    {
+      "id": "k2y7",
+      "type": "markdown",
+      "content": "El punto de trabajo es $I_D =$ **{{mf.format(Id, {exp: -3, dec: 3, showExp: false})}} mA** y $V_D =$ **{{mf.format(Vd, {dec: 4})}} V**.\n\nLa curva del diodo y la recta de carga se cruzan en el punto de trabajo **Q**. Cambia `R_d` para ver cómo se desplaza.",
+      "collapsed": false
+    },
+    {
+      "id": "dv82",
+      "type": "math",
+      "content": "Imax_d = 1000*Vs_d/R_d;                       // Corriente de cortocircuito en mA\nVmax_d = nVt*log(1 + 1.2*Imax_d/(1000*Is));   // Límite del eje horizontal\nVcurva = (0:200)*Vmax_d/200;                  // 201 muestras de tensión\nshockley(v) = 1000*Is*(exp(v/nVt)-1);         // Corriente del diodo en mA\n\nmf.plot({\n  data: [\n    {\n      x:    Vcurva,\n      y:    map(Vcurva, shockley),\n      mode: \"lines\",\n      name: \"Diodo\"\n    },\n    {\n      x:    [0,Vmax_d],\n      y:    [Imax_d,1000*(Vs_d-Vmax_d)/R_d],\n      mode: \"lines\",\n      line: {dash: \"dash\"},\n      name: \"Recta de carga\"\n    },\n    {\n      x:      [Vd],\n      y:      [1000*Id],\n      mode:   \"markers\",\n      marker: {size: 12},\n      name:   \"Punto Q\"\n    }\n  ],\n  layout:   {\n    title:  {text: \"Característica I-V del diodo\"},\n    xaxis:  {title: {text: \"Tensión (V)\"}, range: [0,1.08*Vmax_d]},\n    yaxis:  {title: {text: \"Corriente (mA)\"}},\n    legend: {orientation: \"h\", y: -0.25}\n  }\n})"
+    },
+    {
+      "id": "m5z3",
+      "type": "markdown",
+      "content": "## 4. Carga de potencia constante (`mf.solveSystem`)\n\nEn una línea de impedancia $Z = R + jX$ alimentada a $V_s = 230$ V que suministra $S = P + jQ$ constantes, el sistema no lineal $V = v_r + j v_i$ se resuelve con `mf.solveSystem`.",
+      "collapsed": false
+    },
+    {
+      "id": "n7c4",
+      "type": "math",
+      "content": "Vs = 230;           // Tensión en cabecera (V)\nRl = 1.2;           // Resistencia de línea (Ω)\nXl = 0.8;           // Reactancia de línea (Ω)\nPload = 4000;       // Potencia activa (W)\nQload = 1500;       // Potencia reactiva inductiva (VAr)\nZ2 = Rl^2 + Xl^2;   // Módulo al cuadrado de Z\n\nIrCarga(v) = ((Vs-v[1])*Rl-v[2]*Xl)/Z2;    // Parte real de la corriente\nIiCarga(v) = (-v[2]*Rl-(Vs-v[1])*Xl)/Z2;   // Parte imaginaria\n\nflujoCarga(v) = [\n  v[1]*IrCarga(v)+v[2]*IiCarga(v)-Pload,\n  v[2]*IrCarga(v)-v[1]*IiCarga(v)-Qload\n];   // Residuos de P y Q\n\nsolV = mf.solveSystem(flujoCarga, [230, 0])   // [vr, vi] en V\nVmod = sqrt(solV[1]^2 + solV[2]^2)            // Módulo de tensión en carga (V)\nresV = flujoCarga(solV)                       // Residuos [ΔP, ΔQ]",
+      "collapsed": false
+    },
+    {
+      "id": "p9x2",
+      "type": "markdown",
+      "content": "La tensión en la carga es **{{mf.format(Vmod, {dec: 3})}} V** (residuo: {{resV}}).",
+      "collapsed": false
+    },
+    {
+      "id": "q4v8",
+      "type": "markdown",
+      "content": "## 5. Transitorio RL en alterna (`solveODE` y gráfica)\n\nSimulamos el cierre en el cruce por cero de tensión ($\\psi = 0$) de un circuito RL serie alimentado a 230 V eficaces y 50 Hz.\n\nCompara el primer pico con la curva discontinua de régimen permanente. Prueba a cambiar `R_rl` de 1.5 a 5 Ω. Al disminuir la constante de tiempo $L/R$, la componente transitoria decae más deprisa.",
+      "collapsed": false
+    },
+    {
+      "id": "r6n5",
+      "type": "math",
+      "content": "Vm = 230 * sqrt(2);   // Tensión de pico (V)\nR_rl = 1.5;           // Resistencia (Ω)\nL_rl = 0.05;          // Inductancia (H)\nw_rl = 2 * pi * 50;   // Pulsación (rad/s)\n\ndIdt(t, y) = [(Vm * sin(w_rl * t) - R_rl * y[1]) / L_rl];   // EDO del circuito RL\nsim = solveODE(dIdt, [0, 0.1], [0], {tol: 1e-6});           // Simulación de 5 ciclos\n\nphi_rl = atan2(w_rl * L_rl, R_rl);               // Desfase (rad)\nIp_rl = Vm / hypot(R_rl, w_rl * L_rl);           // Pico en régimen permanente (A)\niPerm(t) = Ip_rl * sin(w_rl * t - phi_rl);       // Corriente sin transitorio\nImax_rl = max(sim.y);                            // Pico simulado (A)\n\nmf.plot({\n  data: [\n    {\n      x:    sim.t,\n      y:    flatten(sim.y),\n      mode: \"lines\",\n      name: \"Al conectar\"\n    },\n    {\n      x:    sim.t,\n      y:    map(sim.t, iPerm),\n      mode: \"lines\",\n      name: \"Régimen permanente\",\n      line: {dash: \"dash\"}\n    }\n  ],\n  layout: {\n    legend: {orientation: \"h\", y: -0.25},\n    title: {text: \"Corriente al conectar el circuito RL\"},\n    xaxis: {title: {text: \"Tiempo (s)\"}},\n    yaxis: {title: {text: \"Corriente (A)\"}}\n  }\n})",
+      "collapsed": false
+    },
+    {
+      "type": "markdown",
+      "id": "rk82",
+      "content": "**Pico al conectar** {{round(Imax_rl, 2)}} A · **Pico en régimen permanente** {{round(Ip_rl, 2)}} A · **Constante de tiempo** {{round(1000*L_rl/R_rl, 1)}} ms"
+    }
+  ],
+  "print": {
+    "landscape": false
+  }
+}

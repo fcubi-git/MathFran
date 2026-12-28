@@ -1,0 +1,168 @@
+{
+  "v": 1,
+  "retiredIds": [
+    "u4qx",
+    "m8k2",
+    "p3r7",
+    "c7v4",
+    "r6n5",
+    "q4v8",
+    "p9x2",
+    "n7c4",
+    "m5z3",
+    "k2y7",
+    "h4k9",
+    "brn7",
+    "g8q5",
+    "f6m3",
+    "e2h6",
+    "d5b8",
+    "t9w2"
+  ],
+  "cells": [
+    {
+      "id": "fzz2",
+      "type": "markdown",
+      "content": "# Welcome to MathFran\n\nUse MathFran to calculate, plot and explain your results in one notebook. Powered by [math.js](https://mathjs.org/), it combines the instant feedback of [Math Notepad](https://mathnotepad.com/) with the text and code cells of [Jupyter Notebook](https://jupyter.org/).\n\nChange a number and watch the notebook update. Click this text to edit it. **Shift + Enter** moves to the next cell.",
+      "collapsed": false,
+      "exclude": true
+    },
+    {
+      "id": "z362",
+      "type": "math",
+      "content": "2 * (3 + 4)                        // Parentheses first\nwidth = 2.5; height = 3.5;         // A semicolon hides the result\nperimeter = 2 * (width + height)   // Rectangle perimeter",
+      "collapsed": false
+    },
+    {
+      "id": "6s2t",
+      "type": "markdown",
+      "content": "### Using variables in text\nThe area is **{{width * height}} m²**. Change the height to `4` and check that the area becomes **10 m²**. Use `{{ }}` to insert a calculation in text and **ref** to cite a cell.\n\nThe first cell is {{ref(\"fzz2\")}}. The calculations above are in {{ref(\"z362\")}}.",
+      "collapsed": false
+    },
+    {
+      "id": "gj5s",
+      "type": "markdown",
+      "content": "## Previous result\nThe symbol `_` retrieves the last displayed result, like the *ans* key on a scientific calculator.",
+      "collapsed": false
+    },
+    {
+      "id": "u5ep",
+      "type": "math",
+      "content": "R1 = 2.5; R2 = 3;   // Resistance (Ω)\n1/R1 + 1/R2         // Total conductance (S)\nRp = 1/_            // Reciprocal of the last result (Ω)",
+      "collapsed": false
+    },
+    {
+      "id": "d3df",
+      "type": "markdown",
+      "content": "The equivalent resistance of {{R1}} and {{R2}} in parallel is **{{round(_, 4)}} Ω**.",
+      "collapsed": false
+    },
+    {
+      "id": "h9j9",
+      "type": "pagebreak",
+      "content": ""
+    },
+    {
+      "id": "guq4",
+      "type": "markdown",
+      "content": "### Collapsed text\n\nCollapse a note to keep it handy without taking up space.",
+      "collapsed": true
+    },
+    {
+      "id": "6thx",
+      "type": "markdown",
+      "content": "## Functions and plots\nSelect an expression and click **√x** for its square root. Use **ƒx Functions** to search by name or category and insert a math.js or MathFran example. End a line with `;` to suppress its output.",
+      "collapsed": false
+    },
+    {
+      "id": "kwvs",
+      "type": "math",
+      "content": "hip(a, b) = sqrt(a^2 + b^2);   // Define the hypotenuse\nhip(3, 4)                      // Check that it returns 5\n\nf(x) = 2 * sin(x);   // Sine with amplitude 2\nmf.plot(f)           // Plot the function",
+      "collapsed": false
+    },
+    {
+      "id": "k22f",
+      "type": "math",
+      "content": "sis = [1, 2, 3; 4, 5, 6]   // Insert a matrix with ▦\nB = sis[:, 3]              // Extract the third column\nA = sis[:, 1:end-1]        // Keep the first two columns\nx = inv(A) * B             // Solve A · x = B",
+      "collapsed": false
+    },
+    {
+      "id": "9kr5",
+      "type": "js",
+      "content": "function factorial_recurs(n) {   // Recursive factorial\n  if (!Number.isInteger(n) || n < 0) {\n    throw new RangeError('Expected a non-negative integer.');\n  }\n  if (n <= 1) {\n    return 1;\n  }\n  return n * factorial_recurs(n - 1);\n}\n\nfunction fib(n) {                // Fibonacci sequence\n  if (!Number.isInteger(n) || n < 0) {\n    throw new RangeError('n must be a non-negative integer.');\n  }\n  if (n === 0) return [];\n  if (n === 1) return [0];\n\n  const seq = [0, 1];\n  for (let i = 2; i < n; i++) {\n    seq.push(seq[i - 1] + seq[i - 2]);\n  }\n  return seq;\n}\n\n\nreturn { factorial_recurs, fib };   // Export both functions",
+      "collapsed": false,
+      "exclude": false
+    },
+    {
+      "id": "v5dr",
+      "type": "math",
+      "content": "factorial(5.1)        // Built into math.js\nfactorial_recurs(5)   // Defined in J1\n5!                    // Factorial of 5\nfib(7)                // Seven Fibonacci numbers",
+      "collapsed": false,
+      "exclude": false
+    },
+    {
+      "id": "pvrx",
+      "type": "markdown",
+      "content": "## Quick guide\n\n**Editing**\n- Insert calculations, text or JavaScript between cells. Try a calculation in text, like 2 + 3 = {{2+3}}.\n- Click the bottom edge to add a line. Drag the left rail to move a cell. Press Ctrl+D to duplicate it.\n- The triangle collapses a cell without stopping calculations. Select the ID on the right and press Ctrl+C to copy it.\n- Open the Inspector to see variables and functions. Use the pencil to rename a variable. **Go to** in the bottom bar opens the cell index.\n\n**Formulas and charts**\n- Click **LaTeX** while editing text to insert a formula such as $H=\\sqrt{a^2+b^2}$.\n- Click **Insert chart** in a calculation to draw a curve.\n\n**JavaScript**\n- In J1, look at the return statement to see which functions are exported. Press **Ctrl + Enter** to apply changes.\n- Review code before trusting or pasting it. The Worker can stop calculations but still has network access. Click the version number below to revoke permissions.\n\n**Saving**\n- The home page saves a draft in this browser. Reloading a shared link restores its original notebook.\n- Choose **File → Save JSON** to download a copy.",
+      "collapsed": false
+    },
+    {
+      "id": "vt23",
+      "type": "markdown",
+      "content": "## Tabular calculations · Voltage drop in three circuits\nUse one formula to calculate the voltage drop in three single-phase circuits with resistive loads. Power is in W, one-way length in m, cross-sectional area in mm² and voltage in V. Conductivity is 56 m/(Ω·mm²).\n\n$$\\Delta U (\\%)=\\frac{200 L P}{\\gamma S U^2}$$"
+    },
+    {
+      "id": "cd47",
+      "type": "math",
+      "content": "P = [2000, 4200, 5750];   // Power per circuit (W)\nL = [25, 12, 35];         // One-way length (m)\ngamma = 56;               // Conductivity in m/(Ω·mm²)\nS = 2.5;                  // Area in mm². Try 6\nU = 230;                  // Phase-to-neutral voltage (V)\n\nd = (200 * L .* P)/(gamma*S*U^2)   // Round-trip voltage drop (%)"
+    },
+    {
+      "id": "mp68",
+      "type": "markdown",
+      "content": "`.*` multiplies each length by its corresponding power. `map` checks each voltage drop before rounding for display."
+    },
+    {
+      "id": "tb72",
+      "type": "math",
+      "content": "check(v) = v < 3 ? \"Pass\" : \"Fail\";   // Before rounding\n\ncircuits = {                  // One key per column\n  \"Circuit\":  1:size(P)[1],   // Indices start at 1\n  \"P (W)\":    P,              // Input data\n  \"L (m)\":    L,\n  \"Drop (%)\": round(d, 2),    // Display only\n  \"Below 3%\": map(d, check)   // Check each drop\n};                            // Suppress object output"
+    },
+    {
+      "id": "rs39",
+      "type": "markdown",
+      "content": "### Results\n\n{{mf.table(circuits)}}\n\nClick here to see the expression that generates this table, `{{mf.table(circuits)}}`. To add a column, insert a new heading and vector in `circuits`. Separate entries with commas.\n\nTry `S = 6`. Then append one value to both `P` and `L`. The table gains a row automatically."
+    },
+    {
+      "id": "rx7p",
+      "type": "markdown",
+      "content": "$$\\Delta U\\,(\\%)=\\frac{200\\,L\\,P}{U^2}\\left(R+X\\,\\tan\\varphi\\right)$$"
+    },
+    {
+      "id": "mx72",
+      "type": "math",
+      "content": "A = [2, 1; 1, 1];   // Coefficient matrix\nB = [7; 5];         // Right-hand side\nAi = inv(A)         // Inverse of A\nx = Ai * B          // Solution\nA * x               // Should equal B"
+    },
+    {
+      "id": "mx73",
+      "type": "markdown",
+      "content": "## Solving a linear system\n\nIn {{ref(\"mx72\")}}, each row of $A$ holds the coefficients of one equation. We want the vector $x$ that satisfies\n\n$$ A x = B \\qquad {{mf.latex(A)}} \\, x = {{mf.latex(B)}} $$\n\nSince $\\det(A)={{det(A)}}$ is nonzero, $A$ has an inverse.\n\n$$ A^{-1} = {{mf.latex(Ai)}} $$\n\nLeft-multiply both sides by $A^{-1}$. Since $A^{-1}A=I$, we obtain\n\n$$ x = A^{-1} B = {{mf.latex(Ai)}} \\, {{mf.latex(B)}} = {{mf.latex(x)}} $$\n\n**Check** the solution in the original system.\n\n$$ A x = {{mf.latex(A)}} \\, {{mf.latex(x)}} = {{mf.latex(A*x)}} = B $$\n\nChange the first value of `B` from 7 to 8. Which matrices stay the same?"
+    },
+    {
+      "id": "fp42",
+      "type": "markdown",
+      "content": "## Motor power factor correction\n\nWhat capacitor should we connect in parallel with a single-phase motor to improve its power factor from 0.75 to 0.95? Assume 2.5 kW of active input power and a sinusoidal 230 V, 50 Hz supply.\n\nFirst find the reactive power required from the capacitor, then solve for capacitance.\n\n$$Q_C=P(\\tan\\varphi_1-\\tan\\varphi_2)\\qquad C=\\frac{Q_C}{2\\pi f U^2}$$"
+    },
+    {
+      "id": "cp63",
+      "type": "math",
+      "content": "Pmotor = 2500;   // Active input power (W)\nUred = 230;      // RMS voltage (V)\nfreq = 50;       // Frequency (Hz)\nfp1 = 0.75;      // Initial power factor\nfp2 = 0.95;      // Target power factor\n\nQc = Pmotor * (tan(acos(fp1)) - tan(acos(fp2)))   // Reactive power (var)\nC = Qc / (2*pi*freq*Ured^2)                       // Capacitance (F)\n\nmf.format(C, {exp:-6, dec:3})   // Three decimal places\nmf.format(C, {exp:-6, sig:3})   // Three significant figures"
+    },
+    {
+      "id": "uf27",
+      "type": "markdown",
+      "content": "### One capacitance, two ways to display it\n\nThe capacitor must supply approximately **{{mf.format(Qc,{dec:2})}} var**. Set the exponent to $-6$ for microfarads.\n\n$$ C \\approx {{mf.latex(C,{exp:-6,dec:3})}}\\,\\mathrm{F} = \\boxed{ {{mf.latex(C,{exp:-6,dec:3,showExp:false})}}\\,\\mu\\mathrm{F} } $$\n\nThree decimal places give **{{mf.format(C,{exp:-6,dec:3,showExp:false})}} µF**. Three significant figures give **{{mf.format(C,{exp:-6,sig:3,showExp:false})}} µF**.\n\nChange the frequency to 60 Hz. Formatting only changes the display. Calculations retain the full value of C."
+    }
+  ],
+  "print": {
+    "landscape": false
+  }
+}
