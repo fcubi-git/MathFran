@@ -52,7 +52,7 @@
     {
       "id": "h4k9",
       "type": "math",
-      "content": "Vs_d = 5;      // Supply voltage (V)\nR_d = 100;     // Series resistance (Ω)\nIs = 1e-12;    // Reverse saturation current (A)\nnVt = 0.052;   // n × Vt at room temperature (V)\n\ndiodeLoop(I) = Vs_d - I * R_d - nVt * log(I / Is + 1);   // Loop equation\n\nId = mf.brent(diodeLoop, 0, Vs_d/R_d)   // Diode current (A)\nVd = Vs_d - Id * R_d                    // Diode voltage (V)",
+      "content": "Vs_d = 5;      // Supply voltage (V)\nR_d = 100;     // Series resistance (Ω)\nIs = 60e-9;    // Reverse saturation current (A)\nnVt = 0.052;   // n × Vt at room temperature (V)\n\ndiodeLoop(I) = Vs_d - I * R_d - nVt * log(I / Is + 1);   // Loop equation\n\nId = mf.brent(diodeLoop, 0, Vs_d/R_d)   // Diode current (A)\nVd = Vs_d - Id * R_d                    // Diode voltage (V)",
       "collapsed": false
     },
     {
